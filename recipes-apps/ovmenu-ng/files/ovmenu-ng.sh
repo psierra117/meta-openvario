@@ -15,6 +15,20 @@ trap "restore_app_tty; rm -f $INPUT; exit" SIGHUP SIGINT SIGTERM
 # Load boot config for main_app selection
 source /boot/config.uEnv
 
+# With KMS, XCSoar/OpenSoar leave touch coordinates unrotated by default and
+# expect the system to rotate them. On the CM4 the touch does not follow the
+# display rotation, so it only matched the display in orientation 'Default'.
+# There, let the application rotate touch input together with its own
+# display orientation setting. The Cubieboard does not need this and keeps
+# the default. xcsoar_input_transform=xcsoar|system in config.uEnv overrides
+# the choice.
+touch_transform=system
+if tr '\0' '\n' < /proc/device-tree/compatible 2>/dev/null |
+        grep -qx 'raspberrypi,4-compute-module'; then
+    touch_transform=xcsoar
+fi
+export XCSOAR_KMS_INPUT_TRANSFORM="${xcsoar_input_transform:-$touch_transform}"
+
 #==============================================================================
 # Shared helpers (available to all sourced scripts)
 #==============================================================================
