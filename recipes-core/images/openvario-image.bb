@@ -10,7 +10,7 @@ IMAGE_INSTALL += "\
     xcsoar-profiles \
     xcsoar-maps-default \
     caltool \
-    sensord \
+    sensord-fusion \
     ovmenu-ng \
 "
 
