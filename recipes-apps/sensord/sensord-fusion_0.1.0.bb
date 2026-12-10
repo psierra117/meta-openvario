@@ -6,7 +6,7 @@ inertial vario, attitude, heading and wind) in one package. \
 sensord.service runs the classic sensord unless sensord.conf says \
 'sensord_variant fusion'; see docs/sensord_fusion.md in the repository."
 
-PR = "r15"
+PR = "r16"
 
 S = "${WORKDIR}/git"
 
@@ -14,7 +14,7 @@ inherit systemd
 
 SRC_URI = "git://github.com/psierra117/sensord.git;protocol=https;branch=sensord-fusion"
 
-SRCREV = "c528b0c8492ddfe61e17cdcb636438f93143a147"
+SRCREV = "eea4c12b92b92bc78803c0fc31dc6a22c08b2fc8"
 
 require sensord.inc
 
